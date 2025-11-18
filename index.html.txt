@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Fun2Goo Party Rentals</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+        content="Fun2Goo – party rentals: photobooths, popcorn, cotton-candy and foam machines for birthdays, weddings and events.">
+  <style>
+    :root {
+      --pink: #ff4fa3;
+      --pink-dark: #e7398a;
+      --hero-pink: #ffb7e5;
+      --hero-yellow: #ffe38a;
+      --hero-blue:  #9ee1ff;
+      --purple-text: #7b3dff;
+      --yellow: #ffd940;
+      --blue: #00b4ff;
+      --foam-blue: #00b4ff;
+      --cotton-pink: #ff4fa3;
+      --pop-yellow: #ffd72b;
+      --bg: #fff7ff;
+      --radius-lg: 28px;
+      --shadow-soft: 0 20px 45px rgba(0,0,0,0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      min-height: 100vh;
+      color: #3b2b40;
+      display: flex;
+      justify-content: center;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1100px;
+      margin: 20px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, #ffe9f7 0%, #fffdfc 40%, #fff9ff 100%);
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+    }
+
+    /* -------- TOP NAV + HERO -------- */
+    .hero-wrapper {
+      padding: 24px 26px 36px;
+      background: radial-gradient(circle at 0% 0%, #fff 0, rgba(255,255,255,0) 40%),
+                  radial-gradient(circle at 100% 0%, #fff 0, rgba(255,255,255,0) 40%),
+                  linear-gradient(180deg, #ffe4f0 0%, #ffdfe0 40%, #ffd4ff 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Confetti dots */
+    .hero-wrapper::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(255, 208, 0, 0.7) 0 2px, transparent 3px),
+        radial-gradient(circle at 36% 14%, rgba(0, 200, 255, 0.7) 0 2px, transparent 3px),
+        radial-gradient(circle at 65% 20%, rgba(255, 120, 210, 0.7) 0 2px, transparent 3px),
+        radial-gradient(circle at 80% 40%, rgba(0, 200, 255, 0.7) 0 2px, transparent 3px),
+        radial-gradient(circle at 20% 55%, rgba(255, 220, 0, 0.7) 0 2px, transparent 3px);
+      opacity: .7;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .top-nav {
+      display: flex;
+      justify-content: flex-end;
+      gap: 26px;
+      margin-bottom: 34px;
+      font-weight: 600;
+      color: var(--purple-text);
+    }
+
+    .top-nav a {
+      text-decoration: none;
+      font-size: 0.98rem;
+    }
+
+    .top-nav a:hover {
+      text-decoration: underline;
+    }
+
+    .hero-main {
+      text-align: center;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .hero-main h1 {
+      font-size: clamp(2.2rem, 4vw, 3rem);
+      line-height: 1.2;
+      color: var(--purple-text);
+      margin-bottom: 12px;
+    }
+
+    .hero-main p {
+      font-size: 1rem;
+      color: #5b3f7a;
+      margin-bottom: 24px;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 42px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(135deg, var(--pink), var(--pink-dark));
+      color: white;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 14px 28px rgba(231, 57, 138, 0.6);
+      transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(231, 57, 138, 0.7);
+    }
+
+    /* Balloons band at bottom */
+    .balloon-strip {
+      margin-top: 30px;
+      height: 80px;
+      border-radius: 40px 40px 0 0;
+      background: linear-gradient(90deg,
+        #ff61b1 0%, #ffca2a 22%, #7ee3ff 44%, #ff61b1 66%, #ffd940 88%, #7ee3ff 100%);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      gap: 18px;
+      padding-bottom: 10px;
+    }
+
+    .balloon {
+      width: 64px;
+      height: 64px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #fff, rgba(255,255,255,0) 50%),
+                  rgba(255,255,255,0.1);
+      box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+    }
+
+    /* -------- GRID SECTION -------- */
+    .grid-wrapper {
+      display: grid;
+      grid-template-columns: 2fr 1.5fr 1.5fr;
+      grid-template-rows: 210px 160px;
+      gap: 10px;
+      padding: 12px 12px 16px;
+      background: #fff7ff;
+    }
+
+    .block {
+      border-radius: 22px;
+      padding: 20px;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+      display: flex;
+      align-items: flex-start;
+      justify-content: flex-start;
+    }
+
+    .block h2,
+    .block h3 {
+      font-size: 1.6rem;
+      line-height: 1.2;
+    }
+
+    .block p {
+      font-size: 0.95rem;
+      margin-top: 8px;
+    }
+
+    .block.about {
+      grid-row: 1 / span 2;
+      grid-column: 1 / 2;
+      background: linear-gradient(135deg, #ffe2c3, #ffd3e8);
+      color: #ff4fa3;
+      font-weight: 700;
+      font-size: 1.8rem;
+      justify-content: center;
+      align-items: center;
+      text-align: left;
+    }
+
+    .block.popcorn {
+      grid-row: 1 / 2;
+      grid-column: 2 / 3;
+      background: #ffd72b;
+      color: #8b1c24;
+    }
+
+    .block.cotton {
+      grid-row: 1 / 2;
+      grid-column: 3 / 4;
+      background: #ff4fa3;
+      color: #fff0fb;
+    }
+
+    .block.foam {
+      grid-row: 2 / 3;
+      grid-column: 2 / 3;
+      background: #00b4ff;
+      color: #ffe940;
+    }
+
+    .block.cta {
+      grid-row: 2 / 3;
+      grid-column: 3 / 4;
+      background: linear-gradient(135deg, #ffca2a, #ff7cb1);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      color: #ffffff;
+    }
+
+    .block.cta h2 {
+      font-size: 1.8rem;
+      margin-bottom: 10px;
+    }
+
+    .block.cta a {
+      margin-top: 6px;
+      padding: 9px 26px;
+      border-radius: 999px;
+      background: #ffffff;
+      color: #ff4fa3;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 0.95rem;
+    }
+
+    .block.cta a:hover {
+      background: #fff5ff;
+    }
+
+    .block-label {
+      font-size: 0.96rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .block-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .block-description {
+      font-size: 0.9rem;
+      margin-top: 6px;
+    }
+
+    /* ------- SIMPLE RESPONSIVE ------- */
+    @media (max-width: 900px) {
+      .grid-wrapper {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+      }
+      .block.about {
+        grid-column: 1 / span 2;
+        grid-row: 1 / 2;
+        height: 160px;
+      }
+      .block.popcorn {
+        grid-column: 1 / 2;
+        grid-row: 2 / 3;
+      }
+      .block.cotton {
+        grid-column: 2 / 3;
+        grid-row: 2 / 3;
+      }
+      .block.foam {
+        grid-column: 1 / 2;
+        grid-row: 3 / 4;
+      }
+      .block.cta {
+        grid-column: 2 / 3;
+        grid-row: 3 / 4;
+      }
+    }
+
+    @media (max-width: 620px) {
+      .page {
+        margin: 10px;
+      }
+      .top-nav {
+        justify-content: center;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+        gap: 16px;
+      }
+      .balloon-strip {
+        height: 60px;
+      }
+      .grid-wrapper {
+        grid-template-columns: 1fr;
+      }
+      .block.about,
+      .block.popcorn,
+      .block.cotton,
+      .block.foam,
+      .block.cta {
+        grid-column: 1 / 2;
+        grid-row: auto;
+        height: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <!-- HERO SECTION -->
+    <section class="hero-wrapper" id="top">
+      <div class="hero-inner">
+        <nav class="top-nav">
+          <a href="#photobooth">Photobooth</a>
+          <a href="#rentals">Rentals</a>
+          <a href="#about">About Us</a>
+          <a href="#contact">Contact Us</a>
+        </nav>
+
+        <div class="hero-main">
+          <h1>Make Your Event Unforgettable with Fun2Goo!</h1>
+          <p>Party rentals for birthdays, weddings, corporate events &amp; family gatherings.</p>
+          <a href="#contact" class="btn-primary">Book Now</a>
+        </div>
+
+        <div class="balloon-strip">
+          <div class="balloon"></div>
+          <div class="balloon"></div>
+          <div class="balloon"></div>
+          <div class="balloon"></div>
+          <div class="balloon"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GRID SECTION -->
+    <section class="grid-wrapper" id="rentals">
+      <div class="block about" id="about">
+        <div>About Us</div>
+      </div>
+
+      <div class="block popcorn" id="photobooth">
+        <div>
+          <div class="block-title">Popcorn<br>Machine</div>
+          <div class="block-description">Fresh, hot, buttery popcorn for every event.</div>
+        </div>
+      </div>
+
+      <div class="block cotton">
+        <div>
+          <div class="block-title">Cotton Candy<br>Machine</div>
+          <div class="block-description">Event setup with fluffy, sweet cotton candy.</div>
+        </div>
+      </div>
+
+      <div class="block foam">
+        <div>
+          <div class="block-title">Foam<br>Machine</div>
+          <div class="block-description">Outdoor kids party fun with giant foam.</div>
+        </div>
+      </div>
+
+      <div class="block cta" id="contact">
+        <h2>Book<br>Now</h2>
+        <p>Tell us your date and the machines you need and we’ll handle the rest.</p>
+        <a href="mailto:info@fun2goo.ca?subject=Fun2Goo%20Booking">Contact Us</a>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
